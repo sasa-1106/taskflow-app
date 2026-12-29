@@ -1,40 +1,40 @@
 ﻿<!doctype html>
-<html lang="vi">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TaskFlow - Board quản lý công việc</title>
+    <title>TaskFlow - Task Board</title>
     <link rel="stylesheet" href="./styles/board.css" />
   </head>
   <body>
     <header class="app-header">
       <h1 class="app-title">TaskFlow</h1>
-      <span class="app-meta">Module 1 - Form &amp; Bộ lọc</span>
+      <span class="app-meta">Module 1 - Form &amp; Filters</span>
     </header>
 
-    <section class="toolbar" aria-label="Tạo tác vụ và lọc trạng thái">
+    <section class="toolbar" aria-label="Task creation and status filters">
       <form id="task-form" class="task-form">
         <div class="field">
-          <label for="task-title">Tiêu đề task</label>
-          <input id="task-title" name="title" type="text" placeholder="Ví dụ: Viết migration SQL" required />
+          <label for="task-title">Task title</label>
+          <input id="task-title" name="title" type="text" placeholder="e.g. Write SQL migration" required />
         </div>
         <div class="field">
-          <label for="task-desc">Mô tả</label>
-          <input id="task-desc" name="desc" type="text" placeholder="Ghi chú ngắn gọn" />
+          <label for="task-desc">Description</label>
+          <input id="task-desc" name="desc" type="text" placeholder="Short note" />
         </div>
         <div class="field">
-          <label for="task-status">Trạng thái</label>
+          <label for="task-status">Status</label>
           <select id="task-status" name="status">
             <option value="todo">To Do</option>
             <option value="in-progress">In Progress</option>
             <option value="done">Done</option>
           </select>
         </div>
-        <button type="submit" class="btn-primary">Thêm task</button>
+        <button type="submit" class="btn-primary">Add task</button>
       </form>
 
-      <div class="filter-bar" role="group" aria-label="Lọc theo trạng thái">
-        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Tất cả</button>
+      <div class="filter-bar" role="group" aria-label="Filter by status">
+        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
         <button type="button" class="filter-btn" data-filter="todo" aria-pressed="false">To Do</button>
         <button type="button" class="filter-btn" data-filter="in-progress" aria-pressed="false">In Progress</button>
         <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">Done</button>
@@ -42,40 +42,40 @@
     </section>
 
     <main class="board-container">
-      <section class="column" data-status="todo" aria-label="Cần làm">
+      <section class="column" data-status="todo" aria-label="To Do">
         <div class="column-header">
           <span>To Do</span>
           <span class="badge">2</span>
         </div>
         <article class="task-card">
-          <h2 class="task-title">Thiết kế schema PostgreSQL</h2>
-          <p class="task-desc">Bảng users, projects, tasks và quan hệ khóa ngoại.</p>
+          <h2 class="task-title">Design PostgreSQL schema</h2>
+          <p class="task-desc">Users, projects, and tasks tables with foreign keys.</p>
         </article>
         <article class="task-card">
-          <h2 class="task-title">Khởi tạo Hono.js API</h2>
-          <p class="task-desc">Cấu hình TypeScript và endpoint health check.</p>
+          <h2 class="task-title">Initialize Hono.js API</h2>
+          <p class="task-desc">Configure TypeScript and health check endpoint.</p>
         </article>
       </section>
 
-      <section class="column" data-status="in-progress" aria-label="Đang làm">
+      <section class="column" data-status="in-progress" aria-label="In Progress">
         <div class="column-header">
           <span>In Progress</span>
           <span class="badge">1</span>
         </div>
         <article class="task-card">
-          <h2 class="task-title">Dựng layout HTML/CSS board</h2>
-          <p class="task-desc">Hoàn thiện 3 cột trạng thái và responsive cơ bản.</p>
+          <h2 class="task-title">Build HTML/CSS board layout</h2>
+          <p class="task-desc">Complete 3 status columns and basic responsive layout.</p>
         </article>
       </section>
 
-      <section class="column" data-status="done" aria-label="Hoàn thành">
+      <section class="column" data-status="done" aria-label="Done">
         <div class="column-header">
           <span>Done</span>
           <span class="badge">1</span>
         </div>
         <article class="task-card">
-          <h2 class="task-title">Cấu hình môi trường Module 0</h2>
-          <p class="task-desc">Git SSH, repo taskflow-app và nhánh main đồng bộ.</p>
+          <h2 class="task-title">Set up Module 0 environment</h2>
+          <p class="task-desc">Git SSH, taskflow-app repo, and synced main branch.</p>
         </article>
       </section>
     </main>

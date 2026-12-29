@@ -25,7 +25,7 @@ function createTaskCard(title, desc) {
 
   const paragraph = document.createElement("p");
   paragraph.className = "task-desc";
-  paragraph.textContent = desc || "Chưa có mô tả chi tiết.";
+  paragraph.textContent = desc || "No description provided.";
 
   article.appendChild(heading);
   article.appendChild(paragraph);
