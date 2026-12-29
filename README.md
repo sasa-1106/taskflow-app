@@ -6,4 +6,4 @@
 - **Frontend:** HTML, CSS, React, TypeScript
 - **Backend:** Node.js, Hono.js, TypeScript
 - **Database:** PostgreSQL
-- **DevOps:** Docker, Git & GitHub
+- **DevOps:** Docker, Git, GitHub Actions
