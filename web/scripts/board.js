@@ -1,56 +1,99 @@
-﻿const form = document.getElementById("task-form");
+import { fetchTasks, createTask, updateTask } from "./api.js";
+
+const form = document.getElementById("task-form");
 const titleInput = document.getElementById("task-title");
 const descInput = document.getElementById("task-desc");
 const statusSelect = document.getElementById("task-status");
 const filterButtons = document.querySelectorAll("[data-filter]");
 const columns = document.querySelectorAll(".column[data-status]");
 
+const NEXT_STATUS = {
+  todo: "in-progress",
+  "in-progress": "done",
+  done: "todo",
+};
+
+const message = document.createElement("p");
+message.setAttribute("role", "status");
+form.after(message);
+
+function showError(err) {
+  message.textContent = err.message;
+}
+
 function updateCounts() {
   columns.forEach((col) => {
     const badge = col.querySelector(".badge");
-    const cards = col.querySelectorAll(".task-card");
     if (badge) {
-      badge.textContent = String(cards.length);
+      badge.textContent = String(col.querySelectorAll(".task-card").length);
     }
   });
 }
 
-function createTaskCard(title, desc) {
+function createTaskCard(task) {
   const article = document.createElement("article");
   article.className = "task-card";
 
   const heading = document.createElement("h2");
   heading.className = "task-title";
-  heading.textContent = title;
+  heading.textContent = task.title;
 
   const paragraph = document.createElement("p");
   paragraph.className = "task-desc";
-  paragraph.textContent = desc || "No description provided.";
+  paragraph.textContent = task.desc || "No description provided.";
 
-  article.appendChild(heading);
-  article.appendChild(paragraph);
+  const nextStatus = NEXT_STATUS[task.status];
+  const moveButton = document.createElement("button");
+  moveButton.type = "button";
+  moveButton.textContent = `Move to ${nextStatus}`;
+  moveButton.addEventListener("click", async () => {
+    moveButton.disabled = true;
+    try {
+      await updateTask(task.id, { status: nextStatus });
+      await loadBoard();
+    } catch (err) {
+      showError(err);
+      moveButton.disabled = false;
+    }
+  });
+
+  article.append(heading, paragraph, moveButton);
   return article;
 }
 
-form.addEventListener("submit", (event) => {
+function renderTasks(tasks) {
+  columns.forEach((col) => {
+    col.querySelectorAll(".task-card").forEach((card) => card.remove());
+    tasks
+      .filter((task) => task.status === col.dataset.status)
+      .forEach((task) => col.appendChild(createTaskCard(task)));
+  });
+  updateCounts();
+}
+
+async function loadBoard() {
+  const tasks = await fetchTasks();
+  renderTasks(tasks);
+  message.textContent = "";
+}
+
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const title = titleInput.value.trim();
-  const desc = descInput.value.trim();
-  const status = statusSelect.value;
+  if (!title) return;
 
-  if (!title) {
-    return;
+  try {
+    await createTask({
+      title,
+      desc: descInput.value.trim(),
+      status: statusSelect.value,
+    });
+    form.reset();
+    titleInput.focus();
+    await loadBoard();
+  } catch (err) {
+    showError(err);
   }
-
-  const targetColumn = document.querySelector(`.column[data-status="${status}"]`);
-  if (!targetColumn) {
-    return;
-  }
-
-  targetColumn.appendChild(createTaskCard(title, desc));
-  updateCounts();
-  form.reset();
-  titleInput.focus();
 });
 
 filterButtons.forEach((button) => {
@@ -64,10 +107,9 @@ filterButtons.forEach((button) => {
     });
 
     columns.forEach((col) => {
-      const shouldShow = selected === "all" || col.dataset.status === selected;
-      col.hidden = !shouldShow;
+      col.hidden = selected !== "all" && col.dataset.status !== selected;
     });
   });
 });
 
-updateCounts();
+loadBoard().catch(showError);
